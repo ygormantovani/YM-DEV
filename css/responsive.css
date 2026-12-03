@@ -62,3 +62,51 @@
     footer { padding: 48px 0; }
     #backToTop { width: 44px; height: 44px; right: 16px; bottom: 16px; }
 }
+
+.project-showcase { max-width: 960px; margin-inline: auto; }
+.project-navigation:not([hidden]) {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; margin-bottom: 14px;
+}
+.project-navigation button {
+    display: inline-grid; place-items: center; min-width: 44px; min-height: 46px;
+    border: 0; background: transparent; color: #67c9ff; cursor: pointer;
+    font: 500 44px/1 system-ui, sans-serif; transition: color .2s, transform .2s;
+}
+.project-navigation button:hover { color: #c3eaff; transform: translateY(-2px); }
+.project-navigation > div { display: flex; flex: none; }
+.project-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1rem; }
+.project-count { font: 600 .86rem/1.4 monospace; color: #78ccff; letter-spacing: .09em; }
+.project-name { font-size: clamp(1.1rem, 2.5vw, 1.65rem); font-weight: 600; letter-spacing: -.035em; color: #e1f3ff; }
+.project-showcase.is-ready .projects-grid { display: block; }
+.project-showcase [hidden] { display: none !important; }
+.project-showcase .project-card { opacity: 1; transform: none; }
+.project-showcase .project-card::after { pointer-events: none; }
+.project-showcase video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1120; }
+.project-showcase .project-card { touch-action: pan-y pinch-zoom; }
+.project-showcase :focus-visible { outline: 3px solid #70d9ff; outline-offset: 2px; }
+
+/* The supplied PNG includes transparent margins. Frame those margins in CSS
+   so the header and hero both render the same original, proportional artwork. */
+.brand-lockup { display: inline-flex; align-items: center; }
+.brand-art { display: block; overflow: hidden; position: relative; aspect-ratio: 680 / 772; }
+.brand-lockup .brand-art { width: 53px; }
+.hero-image .brand-art { width: min(82%, 310px); margin-inline: auto; }
+.brand-art img, .hero-image .brand-art img {
+    position: absolute; display: block; width: 258.82353%; height: auto; max-width: none;
+    left: -80.44118%; top: -44.30052%; border: 0; border-radius: 0;
+    object-fit: contain; transform: none;
+}
+.project-showcase .project-card {
+    background: linear-gradient(120deg, rgba(91,154,202,.19),rgba(25,50,79,.62) 48%,rgba(16,32,54,.83));
+    border: 1px solid rgba(150,207,248,.27); backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px rgba(222,244,255,.14), 0 16px 44px rgba(0,9,21,.28);
+}
+.project-showcase [data-project="oficio"] video, .project-showcase [data-project="oficio"] > img {
+    width: 100%; height: clamp(360px, 68vh, 650px); aspect-ratio: auto; object-fit: contain;
+    background: radial-gradient(ellipse at center,#203044,#0b1120 75%);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .project-showcase.is-ready .project-card:not([hidden]) { animation: project-enter .42s ease-out both; }
+    @keyframes project-enter { from { opacity: .45; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+}

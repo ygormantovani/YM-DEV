@@ -8,7 +8,8 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ygor Mantovani | Desenvolvedor Full Stack</title>
+    <title>Codev | Portfólio de Ygor Mantovani</title>
+    <meta name="theme-color" content="#040712">
     <meta name="description"
         content="Desenvolvedor Full Stack especializado em criar soluções modernas Sites, Apps e Inteligência Artificial.">
     <meta name="keywords" content="Desenvolvedor FullStack, HTML, CSS, JavaScript, React, Node, IA">
@@ -25,9 +26,8 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="./css/animations.css">
     <link rel="stylesheet" href="./css/responsive.css">
-
+    <link rel="stylesheet" href="./css/futuristic.css">
 </head>
 
 <body>
@@ -45,8 +45,8 @@
     <header id="header">
         <div class="container">
             <!-- Logo -->
-            <a href="#" class="logo">
-                YM <span>Dev</span>
+            <a href="#home" class="logo brand-lockup" aria-label="Codev — início">
+                <span class="brand-art"><img src="./assets/img/Logo_CODEV_transparente.webp" alt="Codev"></span>
             </a>
 
             <!-- Menu -->
@@ -57,7 +57,7 @@
                     <li><a href="#skills">Tecnologias</a></li>
                     <li><a href="#services">Serviços</a></li>
                     <li><a href="#projects">Projetos</a></li>
-                    <li><a href="#contact">Contato</a></li>
+                    <li class="nav-cta"><a href="#contact">Solicitar orçamento</a></li>
                 </ul>
             </nav>
 
@@ -132,8 +132,7 @@
             <!-- Foto -->
 
             <div class="hero-image">
-                <div class="circle"></div>
-                <img src="./assets/img.png" alt="Ygor Mantovani">
+                <div class="brand-art"><img src="./assets/img/Logo_CODEV_transparente.webp" alt="Codev, símbolo de cérebro e robô"></div>
             </div>
 
         </div>
@@ -143,6 +142,8 @@
     <!--=========================================
             SOBRE
 ==========================================-->
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
+
     <section id="about" class="about">
         <div class="container">
             <h2 class="section-title">
@@ -151,7 +152,7 @@
 
             <div class="about-content">
                 <div class="about-image">
-                    <img src="./assets/img.png" alt="Ygor Mantovani">
+                    <img src="./assets/img.webp" loading="lazy" decoding="async" alt="Ygor Mantovani">
                 </div>
 
                 <div class="about-text">
@@ -369,8 +370,16 @@
                 e atuação como Desenvolvedor Full Stack.
             </p>
 
-            <div class="projects-grid">
-                <article class="project-card">
+            <div class="project-showcase" aria-label="Galeria de projetos" role="region">
+                <div class="project-navigation" hidden>
+                    <p class="project-status" aria-live="polite" aria-atomic="true"><span class="project-count"></span><span class="project-name"></span></p>
+                    <div>
+                        <button type="button" data-step="-1" aria-label="Projeto anterior" aria-controls="project-slides">‹</button>
+                        <button type="button" data-step="1" aria-label="Próximo projeto" aria-controls="project-slides">›</button>
+                    </div>
+                </div>
+                <div class="projects-grid" id="project-slides">
+                <article class="project-card" data-project="dev-burger" data-video="./assets/videos/devburger.mp4">
                     <img src="./assets/img/projeto-dev-burger.jpg" alt="Tela de login do Dev Burger"
                         width="1194" height="540" loading="lazy" decoding="async">
                     <div class="project-content">
@@ -397,8 +406,8 @@
                     </div>
                 </article>
 
-                <article class="project-card">
-                    <img src="./assets/img/projeto-ecommerce.png" alt="Catálogo de eletrônicos da TechStore"
+                <article class="project-card" data-project="ecommerce" data-video="./assets/videos/ecommerce.mp4">
+                    <img src="./assets/img/projeto-ecommerce.webp" alt="Catálogo de eletrônicos da TechStore"
                         width="1918" height="966" loading="lazy" decoding="async">
                     <div class="project-content">
                         <h3>E-commerce</h3>
@@ -419,8 +428,8 @@
                     </div>
                 </article>
 
-                <article class="project-card">
-                    <img src="./assets/img/projeto-barbearia.png" alt="Página inicial e serviços da Barbearia Vitrine"
+                <article class="project-card" data-project="barbearia" data-video="./assets/videos/barbearia.mp4">
+                    <img src="./assets/img/projeto-barbearia.webp" alt="Página inicial e serviços da Barbearia Vitrine"
                         width="1917" height="894" loading="lazy" decoding="async">
                     <div class="project-content">
                         <h3>Barbearia Vitrine</h3>
@@ -440,6 +449,39 @@
                         </div>
                     </div>
                 </article>
+
+                <article class="project-card" data-project="aeroclima" data-video="./assets/videos/aeroclima.mp4">
+                    <img src="./assets/img/projeto-aeroclima.jpg" alt="Página inicial de AeroClima" width="960" loading="lazy" decoding="async">
+                    <div class="project-content">
+                        <h3>AeroClima</h3>
+                        <p>Site de climatização com simulação de temperatura, serviços, projetos realizados e solicitação de orçamento.</p>
+                    </div>
+                </article>
+
+                <article class="project-card" data-project="advocacia" data-video="./assets/videos/advocacia.mp4">
+                    <img src="./assets/img/projeto-advocacia.jpg" alt="Página inicial de Escritório de Advocacia" width="960" loading="lazy" decoding="async">
+                    <div class="project-content">
+                        <h3>Escritório de Advocacia</h3>
+                        <p>Modelo de site para advocacia com áreas de atuação, apresentação profissional e contato.</p>
+                    </div>
+                </article>
+
+                <article class="project-card" data-project="clinica" data-video="./assets/videos/clinica.mp4">
+                    <img src="./assets/img/projeto-clinica.jpg" alt="Página inicial de Clínica Bem Estar" width="960" loading="lazy" decoding="async">
+                    <div class="project-content">
+                        <h3>Clínica Bem Estar</h3>
+                        <p>Site de estética com tratamentos faciais e corporais e formulário para solicitar uma avaliação.</p>
+                    </div>
+                </article>
+                <article class="project-card" data-project="oficio" data-video="./assets/videos/oficio-barbearia.mp4">
+                    <img src="./assets/img/oficio.jpg" alt="Catálogo do aplicativo Ofício Barbearia" width="384" height="704" loading="lazy">
+                    <div class="project-content">
+                        <h3>Ofício Barbearia</h3>
+                        <p>O cliente escolhe o corte, o profissional e o horário pelo celular. No painel, a barbearia gerencia o catálogo, a equipe e os bloqueios da agenda.</p>
+                        <span>React • Node.js • PostgreSQL</span>
+                    </div>
+                </article>
+                </div>
             </div>
         </div>
     </section>
@@ -625,7 +667,7 @@
     <footer>
         <div class="container">
             <h2>
-                YM <span>Dev</span>
+                Co<span>dev</span>
             </h2>
             <p>
                 Desenvolvendo soluções inteligentes para empresas.
@@ -650,7 +692,7 @@
             </div>
 
             <p class="copy">
-                © 2026 YM Dev • Desenvolvido por Ygor Mantovani.
+                © 2026 Codev • Desenvolvido por Ygor Mantovani.
             </p>
         </div>
     </footer>
@@ -658,7 +700,9 @@
     <!--=========================================
             BOTÃO VOLTAR AO TOPO
 ==========================================-->
-    <button id="backToTop">
+    <a class="wa-float" href="https://wa.me/5511952503033?text=Ol%C3%A1%2C%20Ygor!%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Pedir orçamento pelo WhatsApp"><i class="ri-whatsapp-fill"></i><span>Pedir orçamento</span></a>
+
+    <button id="backToTop" aria-label="Voltar ao topo">
         <i class="ri-arrow-up-line"></i>
     </button>
 
@@ -666,6 +710,8 @@
             SCRIPTS
 ==========================================-->
     <script src="./js/script.js"></script>
+    <script src="./js/project-carousel.js"></script>
+    <script src="./js/fx.js"></script>
 
 </body>
 

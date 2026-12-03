@@ -118,21 +118,7 @@ Muda a aparência ao rolar
 
 const header = document.querySelector("header");
 
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 80) {
-
-        header.classList.add("scroll");
-
-    }
-
-    else {
-
-        header.classList.remove("scroll");
-
-    }
-
-});
+window.addEventListener("scroll", () => header.classList.toggle("scroll", window.scrollY > 80), { passive: true });
 
 
 /*=====================================================
@@ -143,21 +129,7 @@ BOTÃO TOPO
 
 const backButton = document.querySelector("#backToTop");
 
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 500) {
-
-        backButton.classList.add("show");
-
-    }
-
-    else {
-
-        backButton.classList.remove("show");
-
-    }
-
-});
+window.addEventListener("scroll", () => backButton.classList.toggle("show", window.scrollY > 500), { passive: true });
 
 
 backButton.addEventListener("click", () => {
@@ -203,48 +175,7 @@ function reveal() {
 
 }
 
-window.addEventListener("scroll", reveal);
 
-reveal();
-/*=====================================================
-
-CONTADORES
-
-=====================================================*/
-
-const counters = document.querySelectorAll(".counter");
-
-const speed = 100;
-
-counters.forEach(counter => {
-
-    function update() {
-
-        const target = +counter.dataset.target;
-
-        const count = +counter.innerText;
-
-        const increment = target / speed;
-
-        if (count < target) {
-
-            counter.innerText = Math.ceil(count + increment);
-
-            setTimeout(update, 20);
-
-        }
-
-        else {
-
-            counter.innerText = target;
-
-        }
-
-    }
-
-    update();
-
-});
 /*=====================================================
 
 TYPING EFFECT
@@ -286,13 +217,13 @@ glow.classList.add("mouse-glow");
 
 document.body.appendChild(glow);
 
+let gx = 0, gy = 0, gq = false;
 window.addEventListener("mousemove", (e) => {
-
-    glow.style.left = e.clientX + "px";
-
-    glow.style.top = e.clientY + "px";
-
-});
+    gx = e.clientX - 210; gy = e.clientY - 210;
+    if (gq) return;
+    gq = true;
+    requestAnimationFrame(() => { glow.style.transform = `translate3d(${gx}px,${gy}px,0)`; gq = false; });
+}, { passive: true });
 /*=====================================================
 
 EFEITO 3D NOS CARDS
@@ -301,7 +232,7 @@ EFEITO 3D NOS CARDS
 
 const cards = document.querySelectorAll(
 
-    ".project-card,.service-card,.skill-card"
+    ".service-card,.skill-card"
 
 );
 
